@@ -2,356 +2,517 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SocialConnect</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>A Special Letter for You 💕</title>
     <style>
-        :root {
-            --primary: #2563eb;
-            --primary-hover: #1d4ed8;
-            --bg: #f8fafc;
-            --surface: #ffffff;
-            --text: #0f172a;
-            --text-muted: #64748b;
-            --border: #e2e8f0;
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-        body { background-color: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
-        .hidden { display: none !important; }
+        body {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #feada6 100%);
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            padding: 20px;
+            position: relative;
+        }
 
-        /* --- AUTH SCREEN LAYOUT --- */
-        .auth-container { display: grid; grid-template-columns: 1fr 400px; min-height: 100vh; }
-        .auth-intro { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: white; padding: 3rem; display: flex; flex-direction: column; justify-content: center; }
-        .auth-intro h1 { font-size: 3.5rem; margin-bottom: 1.5rem; }
-        .auth-intro p { font-size: 1.25rem; line-height: 1.6; opacity: 0.9; }
-        .auth-form-box { background: var(--surface); padding: 3rem; display: flex; flex-direction: column; justify-content: center; border-left: 1px solid var(--border); }
-        .auth-form-box h2 { margin-bottom: 1.5rem; font-size: 1.75rem; }
-        
-        .form-group { margin-bottom: 1.25rem; }
-        .form-group label { display: block; margin-bottom: 0.5rem; font-size: 0.875rem; font-weight: 500; }
-        .form-group input { width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: 0.375rem; font-size: 1rem; }
-        .form-group input:focus { outline: 2px solid var(--primary); }
-        
-        btn, button { background-color: var(--primary); color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 0.375rem; font-size: 1rem; cursor: pointer; font-weight: 500; width: 100%; margin-top: 0.5rem; }
-        btn:hover, button:hover { background-color: var(--primary-hover); }
-        
-        .auth-links { margin-top: 1.5rem; text-align: center; font-size: 0.875rem; }
-        .auth-links a { color: var(--primary); text-decoration: none; margin: 0 0.5rem; }
-        .auth-links a:hover { text-decoration: underline; }
+        /* CARD CONTAINER */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px 35px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(220, 53, 69, 0.25);
+            text-align: center;
+            max-width: 580px;
+            width: 90%;
+            position: relative;
+            backdrop-filter: blur(5px);
+            border: 3px solid #ffccd5;
+            min-height: 580px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1;
+        }
 
-        /* --- APP DASHBOARD LAYOUT --- */
-        header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
-        .logo { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
-        
-        nav { display: flex; gap: 1.5rem; }
-        .nav-link { background: none; color: var(--text-muted); border: none; padding: 0.5rem 1rem; font-size: 1rem; cursor: pointer; border-radius: 0.25rem; display: flex; align-items: center; gap: 0.5rem; width: auto; margin: 0; }
-        .nav-link:hover, .nav-link.active { color: var(--primary); background: #eff6ff; }
-        
-        .main-layout { max-width: 1200px; width: 100%; margin: 2rem auto; padding: 0 1rem; display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; flex: 1; }
-        .full-width { grid-template-columns: 1fr; }
-        
-        .card { background: var(--surface); border: 1px solid var(--border); border-radius: 0.5rem; padding: 1.5rem; margin-bottom: 1.5rem; }
-        .card h2 { margin-bottom: 1rem; font-size: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
-        
-        /* Feed styling */
-        .post-input textarea { width: 100%; min-height: 80px; padding: 0.75rem; border: 1px solid var(--border); border-radius: 0.375rem; resize: none; margin-bottom: 0.5rem; font-size: 1rem; }
-        .post { border-bottom: 1px solid var(--border); padding: 1rem 0; }
-        .post:last-child { border: none; }
-        .post-author { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.25rem; }
-        .post-time { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+        h1 {
+            color: #d63384;
+            font-size: 2rem;
+            margin-bottom: 35px;
+            line-height: 1.4;
+        }
 
-        /* Messaging and Connections section */
-        .conn-item { display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
-        .conn-btn { width: auto; padding: 0.25rem 0.5rem; font-size: 0.85rem; margin: 0; }
-        .chat-box { max-height: 200px; overflow-y: auto; border: 1px solid var(--border); padding: 0.5rem; border-radius: 0.375rem; margin-bottom: 0.5rem; font-size: 0.9rem; }
-        .chat-msg { margin-bottom: 0.5rem; }
+        .heart-icon {
+            font-size: 4rem;
+            margin-bottom: 25px;
+            animation: pulse 1.5s infinite;
+        }
 
-        footer { background: var(--surface); text-align: center; padding: 1.5rem; font-size: 0.875rem; color: var(--text-muted); border-top: 1px solid var(--border); margin-top: auto; }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        /* ENVELOPE CONTAINER */
+        .envelope-wrapper {
+            position: relative;
+            width: 280px;
+            height: 185px;
+            cursor: pointer;
+            perspective: 1000px;
+            margin-bottom: 30px;
+            overflow: hidden; 
+        }
+
+        .envelope-wrapper.open {
+            overflow: visible;
+        }
+
+        .env-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #d02545;
+            border-radius: 12px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+        }
+
+        /* Paper inside */
+        .paper-letter {
+            position: absolute;
+            bottom: 5px;
+            left: 20px;
+            width: 240px;
+            height: 140px;
+            background: #ffffff;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 2;
+            transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+            perspective: 600px;
+            transform-style: preserve-3d;
+        }
+
+        .paper-fold-top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: #fff0f3;
+            border-radius: 6px 6px 0 0;
+            border-bottom: 1.5px dashed #ffccd5;
+            transform-origin: top center;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+            backface-visibility: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.95rem;
+            color: #d63384;
+            font-weight: bold;
+        }
+
+        .paper-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: #ffffff;
+            border-radius: 0 0 6px 6px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* SIDE FLAPS */
+        .env-flap-left {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-top: 92.5px solid transparent;
+            border-bottom: 92.5px solid transparent;
+            border-left: 140px solid #e63353;
+            border-radius: 12px 0 0 12px;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .env-flap-right {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 0;
+            border-top: 92.5px solid transparent;
+            border-bottom: 92.5px solid transparent;
+            border-right: 140px solid #e63353;
+            border-radius: 0 12px 12px 0;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        /* BOTTOM POCKET */
+        .env-pocket {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        .env-pocket::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 140px solid #e63353;
+            border-right: 140px solid #e63353;
+            border-bottom: 110px solid #ee3e5d;
+            border-radius: 0 0 12px 12px;
+            filter: drop-shadow(0 -2px 3px rgba(0,0,0,0.06));
+        }
+
+        /* TOP FLAP */
+        .env-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 110px;
+            background: #d02545;
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 5;
+            border-radius: 12px 12px 0 0;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.15));
+        }
+
+        .wax-seal {
+            position: absolute;
+            top: 90px;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2.5rem;
+            z-index: 6;
+            transition: opacity 0.3s, transform 0.3s;
+            filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.2));
+        }
+
+        .envelope-wrapper.open .env-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .envelope-wrapper.open .wax-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.5);
+        }
+
+        .envelope-wrapper.slide-out .paper-letter {
+            transform: translateY(-150px);
+            z-index: 6;
+        }
+
+        .envelope-wrapper.unfold-paper .paper-fold-top {
+            transform: rotateX(-180deg);
+        }
+
+        .click-hint {
+            color: #d63384;
+            font-size: 1.1rem;
+            font-weight: 600;
+            animation: bounce 1.5s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* BUTTON LAYOUT & STYLES */
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            width: 100%;
+            height: 60px;
+            position: relative;
+        }
+
+        .btn-slot {
+            width: 120px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            font-size: 1.15rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            outline: none;
+            width: 120px;
+            touch-action: manipulation;
+        }
+
+        .btn-yes {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        .btn-yes:active {
+            transform: scale(0.95);
+        }
+
+        .btn-no-static {
+            background-color: #6c757d;
+            color: white;
+            box-shadow: 0 4px 15px rgba(108, 117, 125, 0.3);
+        }
+
+        /* EVASIVE BUTTON */
+        .btn-no-evasive {
+            background-color: #6c757d;
+            color: white;
+            box-shadow: 0 4px 15px rgba(108, 117, 125, 0.3);
+            z-index: 999;
+            position: relative;
+            transition: left 0.2s ease, top 0.2s ease;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s forwards;
+        }
+
+        .fade-out {
+            animation: fadeOut 0.5s forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.92); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes fadeOut {
+            from { opacity: 1; transform: scale(1); }
+            to { opacity: 0; transform: scale(0.85); }
+        }
+
+        /* FIRST MESSAGE */
+        .love-text {
+            font-size: 2.8rem;
+            color: #ff4d6d;
+            font-weight: 800;
+            animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* SECOND BIGGER REPLACEMENT MESSAGE */
+        .monthsary-text {
+            font-size: 3.8rem;
+            color: #ff4d6d;
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -1px;
+            animation: popInBig 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.5); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes popInBig {
+            0% { opacity: 0; transform: scale(0.3); }
+            80% { transform: scale(1.1); }
+            100% { opacity: 1; transform: scale(1); }
+        }
     </style>
 </head>
 <body>
 
-    <div id="authContainer" class="auth-container">
-        <div class="auth-intro">
-            <h1>Welcome to SocialConnect</h1>
-            <p>Your minimalist, client-side browser social sandbox. Connect with custom user accounts, broadcast your daily thoughts on your live feed, and engage in direct real-time message testing right inside your dynamic dashboard view.</p>
+    <div class="card" id="main-card">
+        <!-- STEP 0: ENVELOPE ANIMATION -->
+        <div id="step0" style="display: flex; flex-direction: column; align-items: center;">
+            <div class="envelope-wrapper" id="env-wrapper" onclick="startOpeningSequence()">
+                <div class="env-back"></div>
+                
+                <!-- Folded Paper Inside -->
+                <div class="paper-letter">
+                    <div class="paper-fold-top">For Caroline 💕</div>
+                    <div class="paper-bottom"></div>
+                </div>
+
+                <!-- Envelope Flaps -->
+                <div class="env-flap-left"></div>
+                <div class="env-flap-right"></div>
+                <div class="env-pocket"></div>
+                <div class="env-flap"></div>
+                <div class="wax-seal">💌</div>
+            </div>
+            <p class="click-hint">Tap envelope to open... ✨</p>
         </div>
 
-        <div class="auth-form-box">
-            <div id="loginFormState">
-                <h2>Account Login</h2>
-                <div class="form-group">
-                    <label>Username</label>
-                    <input type="text" id="loginUser" placeholder="Enter username">
+        <!-- STEP 1: Name Verification -->
+        <div id="step1" class="hidden">
+            <div class="heart-icon">💖</div>
+            <h1>Are you <br><strong>Caroline Ivone Compas</strong>?</h1>
+            <div class="btn-container">
+                <div class="btn-slot">
+                    <button class="btn btn-yes" onclick="goToStep2()">YES</button>
                 </div>
-                <div class="form-group">
-                    <label>Password</label>
-                    <input type="password" id="loginPass" placeholder="••••••••">
-                </div>
-                <button onclick="handleLogin()">Sign In</button>
-                <div class="auth-links">
-                    <a href="#" onclick="switchAuthState('signup')">Create Account</a> • 
-                    <a href="#" onclick="switchAuthState('forgot')">Forgot Password?</a>
-                </div>
-            </div>
-
-            <div id="signupFormState" class="hidden">
-                <h2>Create Account</h2>
-                <div class="form-group">
-                    <label>Choose Username</label>
-                    <input type="text" id="regUser" placeholder="Pick a username">
-                </div>
-                <div class="form-group">
-                    <label>Password</label>
-                    <input type="password" id="regPass" placeholder="Create password">
-                </div>
-                <button onclick="handleRegister()">Register Account</button>
-                <div class="auth-links">
-                    <a href="#" onclick="switchAuthState('login')">Back to Login</a>
-                </div>
-            </div>
-
-            <div id="forgotFormState" class="hidden">
-                <h2>Reset Password</h2>
-                <p style="font-size:0.875rem; color:var(--text-muted); margin-bottom:1rem;">Enter your account username to view your client-stored password reminder string.</p>
-                <div class="form-group">
-                    <label>Your Username</label>
-                    <input type="text" id="forgotUser" placeholder="Enter your username">
-                </div>
-                <button onclick="handleForgotPassword()">Recover Password</button>
-                <div class="auth-links">
-                    <a href="#" onclick="switchAuthState('login')">Back to Login</a>
+                <div class="btn-slot">
+                    <button class="btn btn-no-static" onclick="alert('Oops! This secret letter is only meant for Caroline 💕')">NO</button>
                 </div>
             </div>
         </div>
-    </div>
 
-    <div id="appDashboard" class="hidden" style="display: flex; flex-direction: column; min-height: 100vh;">
-        <header>
-            <div class="logo">SocialConnect</div>
-            <nav>
-                <button class="nav-link active" id="tabHome" onclick="switchTab('home')">🏠 Home</button>
-                <button class="nav-link" id="tabAbout" onclick="switchTab('about')">ℹ️ About Me</button>
-                <button class="nav-link" id="tabProfile" onclick="switchTab('profile')">👤 Profile & Logout</button>
-            </nav>
-        </header>
-
-        <main id="mainLayout" class="main-layout">
-            
-            <section id="leftColumn">
-                <div id="viewHome" class="tab-view">
-                    <div class="card post-input">
-                        <textarea id="postContent" placeholder="What is on your mind? Create a fresh entry..."></textarea>
-                        <button style="width:auto; float:right;" onclick="createPost()">Publish Post</button>
-                        <div style="clear:both;"></div>
-                    </div>
-                    <div class="card">
-                        <h2>Activity Timeline Feed</h2>
-                        <div id="feedContainer"></div>
-                    </div>
+        <!-- STEP 2: The Love Question -->
+        <div id="step2" class="hidden">
+            <div class="heart-icon">💘</div>
+            <h1>Do You Love Me?</h1>
+            <div class="btn-container" id="btn-box">
+                <div class="btn-slot">
+                    <button class="btn btn-yes" onclick="showLoveSequence()">YES</button>
                 </div>
-
-                <div id="viewAbout" class="tab-view hidden">
-                    <div class="card">
-                        <h2>About the Website Owner</h2>
-                        <p style="line-height:1.6; margin-bottom:1rem;">Hello! Welcome to my web space. I am an aspiring frontend engineer experimenting with interface components, routing rules, and single-page web mockups.</p>
-                        <p style="line-height:1.6;">This template demonstrates state handling, custom navigation bars, dynamic UI updates, and local device persistence utilizing vanilla browser engines.</p>
-                    </div>
+                <div class="btn-slot">
+                    <button class="btn btn-no-evasive" id="no-btn">NO</button>
                 </div>
+            </div>
+        </div>
 
-                <div id="viewProfile" class="tab-view hidden">
-                    <div class="card">
-                        <h2>Your Profile Summary</h2>
-                        <p style="margin-bottom:1rem;"><strong>Account Nickname:</strong> <span id="profUser">Active User</span></p>
-                        <p style="margin-bottom:1.5rem; color:var(--text-muted);">Status: Authenticated Sandbox Session Token active.</p>
-                        <button style="background-color:#ef4444;" onclick="handleLogout()">Secure Account Logout</button>
-                    </div>
-                </div>
-            </section>
+        <!-- STEP 3: Initial Message ("I LOVE YOU TOO!") -->
+        <div id="step3-love" class="hidden">
+            <div class="heart-icon">💞</div>
+            <div class="love-text">I LOVE YOU TOO! ❤️</div>
+        </div>
 
-            <aside id="rightColumn">
-                <div class="card">
-                    <h2>Available System Sandbox Accounts</h2>
-                    <div id="connectionSearchList"></div>
-                </div>
-                <div class="card">
-                    <h2>Active Chat Module</h2>
-                    <div id="activeChatTarget" style="font-weight:600; font-size:0.875rem; margin-bottom:0.5rem; color:var(--primary);">Target: Select an added user connection</div>
-                    <div class="chat-box" id="chatBox"></div>
-                    <div style="display:flex; gap:0.5rem;">
-                        <input type="text" id="chatInput" placeholder="Message content..." style="flex:1; padding:0.4rem; border:1px solid var(--border); border-radius:0.25rem;">
-                        <button onclick="sendMessage()" style="width:auto; margin:0; padding:0.4rem 0.75rem;">Send</button>
-                    </div>
-                </div>
-            </aside>
-        </main>
-
-        <footer>
-            <p>&copy; 2026 SocialConnect Sandbox. Engineered cleanly with structured layout views.</p>
-        </footer>
+        <!-- STEP 4: Final Replacement Message ("HAPPY MONTHSARY!") -->
+        <div id="step4-monthsary" class="hidden">
+            <div class="heart-icon">💖</div>
+            <div class="monthsary-text">HAPPY MONTHSARY! 💕</div>
+        </div>
     </div>
 
     <script>
-        // Core Reactive Local Storage Memory Structure Mocking DB Engine
-        let db = JSON.parse(localStorage.getItem('social_sandbox_db')) || {
-            users: { 'admin': 'admin123', 'jane_dev': 'pass123', 'alex_code': 'pass123' },
-            posts: [
-                { author: 'jane_dev', time: '10 minutes ago', text: 'Hello world! Building static applications on GitHub Pages is efficient.' },
-                { author: 'alex_code', time: '1 hour ago', text: 'Highly recommend writing pure semantic CSS layouts.' }
-            ],
-            messages: {}
-        };
+        const envWrapper = document.getElementById('env-wrapper');
+        const step0 = document.getElementById('step0');
+        const step1 = document.getElementById('step1');
+        const step2 = document.getElementById('step2');
+        const step3Love = document.getElementById('step3-love');
+        const step4Monthsary = document.getElementById('step4-monthsary');
+        const noBtn = document.getElementById('no-btn');
+        const card = document.getElementById('main-card');
 
-        let currentUser = null;
-        let activeChatUser = null;
+        let isAnimating = false;
 
-        function saveDB() { localStorage.setItem('social_sandbox_db', JSON.stringify(db)); }
+        function startOpeningSequence() {
+            if (isAnimating) return;
+            isAnimating = true;
 
-        // Router Interface Controls
-        function switchAuthState(state) {
-            document.getElementById('loginFormState').classList.add('hidden');
-            document.getElementById('signupFormState').classList.add('hidden');
-            document.getElementById('forgotFormState').classList.add('hidden');
-            document.getElementById(state + 'FormState').classList.remove('hidden');
+            envWrapper.classList.add('open');
+
+            setTimeout(() => {
+                envWrapper.classList.add('slide-out');
+            }, 600);
+
+            setTimeout(() => {
+                envWrapper.classList.add('unfold-paper');
+            }, 1300);
+
+            setTimeout(() => {
+                step0.classList.add('hidden');
+                step1.classList.remove('hidden');
+                step1.classList.add('fade-in');
+            }, 2100);
         }
 
-        function switchTab(tabName) {
-            document.querySelectorAll('.tab-view').forEach(view => view.classList.add('hidden'));
-            document.querySelectorAll('.nav-link').forEach(btn => btn.classList.remove('active'));
-            
-            const rightCol = document.getElementById('rightColumn');
-            const mainLayout = document.getElementById('mainLayout');
+        function goToStep2() {
+            step1.classList.add('hidden');
+            step2.classList.remove('hidden');
+            step2.classList.add('fade-in');
+        }
 
-            if (tabName === 'home') {
-                document.getElementById('viewHome').classList.remove('hidden');
-                document.getElementById('tabHome').classList.add('active');
-                rightCol.classList.remove('hidden');
-                mainLayout.classList.remove('full-width');
-            } else if (tabName === 'about') {
-                document.getElementById('viewAbout').classList.remove('hidden');
-                document.getElementById('tabAbout').classList.add('active');
-                rightCol.classList.add('hidden');
-                mainLayout.classList.add('full-width');
-            } else if (tabName === 'profile') {
-                document.getElementById('viewProfile').classList.remove('hidden');
-                document.getElementById('tabProfile').classList.add('active');
-                rightCol.classList.add('hidden');
-                mainLayout.classList.add('full-width');
+        // TIMED SEQUENCING: "I LOVE YOU TOO!" -> "HAPPY MONTHSARY!"
+        function showLoveSequence() {
+            step2.classList.add('hidden');
+            noBtn.style.display = 'none';
+
+            // 1. Show "I LOVE YOU TOO!"
+            step3Love.classList.remove('hidden');
+            step3Love.classList.add('fade-in');
+
+            // 2. Fade out "I LOVE YOU TOO!" after 1.8 seconds
+            setTimeout(() => {
+                step3Love.classList.remove('fade-in');
+                step3Love.classList.add('fade-out');
+            }, 1800);
+
+            // 3. Hide "I LOVE YOU TOO!" and display BIG "HAPPY MONTHSARY!"
+            setTimeout(() => {
+                step3Love.classList.add('hidden');
+                step4Monthsary.classList.remove('hidden');
+            }, 2300);
+        }
+
+        function relocateNoButton(e) {
+            if (e.type === 'touchstart') {
+                e.preventDefault();
             }
-        }
 
-        // Account Flow Actions
-        function handleRegister() {
-            const u = document.getElementById('regUser').value.trim();
-            const p = document.getElementById('regPass').value;
-            if(!u || !p) return alert('Fill out configuration fields');
-            if(db.users[u]) return alert('User handle namespace exists');
+            const cardRect = card.getBoundingClientRect();
+            const btnWidth = noBtn.offsetWidth || 120;
+            const btnHeight = noBtn.offsetHeight || 50;
+
+            const padding = 20;
+
+            const maxLeft = (cardRect.width / 2) - btnWidth - padding;
+            const minLeft = -((cardRect.width / 2) - btnWidth - padding);
             
-            db.users[u] = p;
-            saveDB();
-            alert('Registration complete! Proceeding to signature authentication panel.');
-            switchAuthState('login');
+            const maxTop = (cardRect.height / 2) - btnHeight - padding;
+            const minTop = -((cardRect.height / 2) - btnHeight - padding);
+
+            const randomX = Math.floor(Math.random() * (maxLeft - minLeft + 1)) + minLeft;
+            const randomY = Math.floor(Math.random() * (maxTop - minTop + 1)) + minTop;
+
+            noBtn.style.position = 'relative';
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
         }
 
-        function handleLogin() {
-            const u = document.getElementById('loginUser').value.trim();
-            const p = document.getElementById('loginPass').value;
-            if(db.users[u] && db.users[u] === p) {
-                currentUser = u;
-                document.getElementById('profUser').innerText = currentUser;
-                document.getElementById('authContainer').classList.add('hidden');
-                document.getElementById('appDashboard').classList.remove('hidden');
-                switchTab('home');
-                renderFeed();
-                renderConnections();
-            } else {
-                alert('Invalid user identity coordinates');
-            }
-        }
-
-        function handleForgotPassword() {
-            const u = document.getElementById('forgotUser').value.trim();
-            if(db.users[u]) alert('Local Key recovery target value: ' + db.users[u]);
-            else alert('Namespace targeted matching user not registered');
-        }
-
-        function handleLogout() {
-            currentUser = null;
-            activeChatUser = null;
-            document.getElementById('loginUser').value = '';
-            document.getElementById('loginPass').value = '';
-            document.getElementById('appDashboard').classList.add('hidden');
-            document.getElementById('authContainer').classList.remove('hidden');
-            switchAuthState('login');
-        }
-
-        // Feature Component Actions: Feed Engine
-        function renderFeed() {
-            const container = document.getElementById('feedContainer');
-            container.innerHTML = db.posts.map(post => `
-                <div class="post">
-                    <div class="post-author">@${post.author}</div>
-                    <div class="post-time">${post.time}</div>
-                    <div>${post.text}</div>
-                </div>
-            `).join('');
-        }
-
-        function createPost() {
-            const txt = document.getElementById('postContent').value.trim();
-            if(!txt) return;
-            db.posts.unshift({ author: currentUser, time: 'Just now', text: txt });
-            saveDB();
-            document.getElementById('postContent').value = '';
-            renderFeed();
-        }
-
-        // Feature Component Actions: Peer Connections & Messenger Engine
-        function renderConnections() {
-            const container = document.getElementById('connectionSearchList');
-            container.innerHTML = Object.keys(db.users)
-                .filter(u => u !== currentUser)
-                .map(u => `
-                    <div class="conn-item">
-                        <span>@${u}</span>
-                        <button class="conn-btn" onclick="startChat('${u}')">Message Contact</button>
-                    </div>
-                `).join('');
-        }
-
-        function startChat(targetUser) {
-            activeChatUser = targetUser;
-            document.getElementById('activeChatTarget').innerText = `Target Connection Room: @${targetUser}`;
-            renderMessages();
-        }
-
-        function renderMessages() {
-            const box = document.getElementById('chatBox');
-            if(!activeChatUser) { box.innerHTML = 'Select target window...'; return; }
-            
-            const conversationKey = [currentUser, activeChatUser].sort().join('##');
-            const chatHistory = db.messages[conversationKey] || [];
-            
-            box.innerHTML = chatHistory.map(m => `
-                <div class="chat-msg"><strong>${m.from}:</strong> ${m.msg}</div>
-            `).join('');
-            box.scrollTop = box.scrollHeight;
-        }
-
-        function sendMessage() {
-            if(!activeChatUser) return alert('Select active room connection contact');
-            const input = document.getElementById('chatInput');
-            const msg = input.value.trim();
-            if(!msg) return;
-
-            const conversationKey = [currentUser, activeChatUser].sort().join('##');
-            if(!db.messages[conversationKey]) db.messages[conversationKey] = [];
-            
-            db.messages[conversationKey].push({ from: currentUser, msg: msg });
-            saveDB();
-            input.value = '';
-            renderMessages();
-        }
+        noBtn.addEventListener('mouseenter', relocateNoButton);
+        noBtn.addEventListener('touchstart', relocateNoButton, { passive: false });
+        noBtn.addEventListener('click', relocateNoButton);
     </script>
 </body>
 </html>
